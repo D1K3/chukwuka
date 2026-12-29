@@ -1,0 +1,24 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+.withAside {
+  grid-template-columns: minmax(0, var(--content-reading)) minmax(15rem, 17rem);
+  align-items: start;
+  justify-content: space-between;
+}
+
+.aside {
+  width: 100%;
+  min-width: 0;
+  border-top: 1px solid var(--border-default);
+  padding-top: var(--space-4);
+}
+
+@media (max-width: 1180px) {
+  .withAside {
+    grid-template-columns: 1fr;
+  }
+}

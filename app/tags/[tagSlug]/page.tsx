@@ -1,0 +1,5 @@
+import type { Metadata } from "next"; import { notFound } from "next/navigation"; import { ArchivePage } from "@/components/content/ArchivePage"; import { loadPublicContent } from "@/lib/content/loader";
+export async function generateStaticParams(){const {records}=await loadPublicContent();const matches=Array.from(new Set(records.flatMap(i=>i.record.tags))).map(tagSlug=>({tagSlug}));return matches.length?matches:[{tagSlug:"__empty__"}]}
+export const dynamicParams=false;
+export async function generateMetadata({params}:{params:Promise<{tagSlug:string}>}):Promise<Metadata>{const {tagSlug}=await params;return {title:tagSlug.replaceAll('-',' ')}};
+export default async function TagPage({params}:{params:Promise<{tagSlug:string}>}){const {tagSlug}=await params;const {records}=await loadPublicContent();const matches=records.filter(i=>i.record.tags.includes(tagSlug));if(!matches.length)notFound();return <ArchivePage eyebrow="Tag" title={tagSlug.replaceAll('-',' ')} description="Published records associated with this narrower technical label." records={matches}/>}

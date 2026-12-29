@@ -1,0 +1,40 @@
+.links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.link {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+.link:hover {
+  border-color: var(--border-default);
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.link svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.unconfigured {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
