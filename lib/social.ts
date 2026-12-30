@@ -7,7 +7,7 @@ export type SocialLink = {
 export const socialConfig = {
   github: "https://github.com/D1K3",
   linkedin: "https://www.linkedin.com/in/micheal-dike-571527374/",
-  x: "https://x.com/Dev_Chukwuka",
+  x: "https://x.com/Ox_chukwuka",
   email: "michealdk26@gmail.com",
 } as const;
 
